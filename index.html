@@ -343,12 +343,12 @@ main section.page{display:none}main section.page.on{display:block}
 <section class="band dsn"><div class="wrap">
  <h2 style="margin-bottom:32px">The six rules</h2>
  <ol class="rules6">
-  <li><div><b>Aim to buy below replacement cost.</b> When buying costs less than building, new supply stops. <a href="#paper-6">See the evidence</a></div></li>
-  <li><div><b>Strong rental income.</b> At least a 6% gross yield, to protect cash flow and borrowing power. <a href="#paper-14">See the evidence</a></div></li>
-  <li><div><b>Aim for instant equity, never promised.</b> Buy below recent comparable sales. <a href="#paper-11">See the evidence</a></div></li>
-  <li><div><b>Low supply, growing demand.</b> More people arriving than properties built. Vacancy under 2%. <a href="#paper-7">See the evidence</a></div></li>
-  <li><div><b>Affordable price points.</b> When money is tight, demand moves to cheaper property. <a href="#paper-5">See the evidence</a></div></li>
-  <li><div><b>Contrarian timing.</b> Rents rising faster than prices, before the market runs. <a href="#paper-30">See the evidence</a></div></li>
+  <li><div><b>Low supply, growing demand.</b> More people moving in than new homes being built. Fewer than 2 in 100 rentals sit empty. <a href="#paper-7">See the evidence</a></div></li>
+  <li><div><b>Strong rental income.</b> Yearly rent of at least 6% of the price. This keeps the cost to hold low and helps you borrow again. <a href="#paper-14">See the evidence</a></div></li>
+  <li><div><b>Aim to buy below replacement cost.</b> We pay less than it would cost to build the same home today. That keeps new building away. <a href="#paper-6">See the evidence</a></div></li>
+  <li><div><b>Aim for instant equity, never promised.</b> We aim to pay less than similar homes nearby have recently sold for. <a href="#paper-11">See the evidence</a></div></li>
+  <li><div><b>Affordable price points.</b> Homes most buyers can afford. When money is tight people move to cheaper homes. <a href="#paper-5">See the evidence</a></div></li>
+  <li><div><b>Contrarian timing.</b> We buy where rents are rising faster than prices, before the market takes off. <a href="#paper-30">See the evidence</a></div></li>
  </ol>
 </div></section>
 <section class="band" style="padding-top:0"><div class="wrap split">
@@ -594,17 +594,53 @@ input:focus-visible,select:focus-visible{outline:3px solid var(--ochre);outline-
 .steps li{border-top:1px solid var(--line);padding:24px 0;display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px}
 .steps li::before{counter-increment:s;content:counter(s);font:700 42px/1 var(--display);color:var(--ochreText)}
 .steps p{margin:6px 0 0}
+.hiwgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
+.hiwdiag{margin:0;position:sticky;top:110px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 20px 16px}
+.hiwdiag svg{display:block;width:100%;height:auto;max-width:400px;margin:0 auto}
+.hiwdiag figcaption{font-size:14px;color:var(--slate);text-align:center;margin-top:8px}
+@media(max-width:900px){.hiwgrid{grid-template-columns:minmax(0,1fr)}.hiwdiag{position:static}}
 </style>
 <div class="wrap pagehead"><h1>How a strategic property plan is built.</h1><p class="lede">The plan comes first, the property last. Here are the steps, in order.</p></div>
-<div class="wrap" style="padding-bottom:clamp(64px,8vw,112px);max-width:900px;margin-left:max(calc((100vw - 1200px)/2),0px)">
+<div class="wrap" style="padding-bottom:clamp(64px,8vw,112px)">
+<div class="hiwgrid"><div>
  <ol class="steps">
-  <li><div><h3>Your numbers</h3><p>Income, savings, what you already own and what you owe.</p></div></li>
-  <li><div><h3>Your yearly limit</h3><p>The most you're happy to pay each year, after tax, to hold your properties. You set it first, and every purchase must keep you under it.</p></div></li>
-  <li><div><h3>The plan</h3><p>How many properties, in what order and how fast, so each one only happens when the portfolio can carry it. Tested at higher rates.</p></div></li>
-  <li><div><h3>The checks</h3><p>The six rules and never-buy list every property must pass, plus comparable sales and a building report.</p></div></li>
-  <li><div><h3>The intro chat</h3><p>A free 30-minute call about the method, the research and where you are now. General information only.</p></div></li>
+  <li><div><h3>Your numbers</h3><p>We start with your income, savings and what you owe.</p></div></li>
+  <li><div><h3>Your yearly limit</h3><p>You set the most you're happy to pay each year to hold your properties. Every purchase stays under it.</p></div></li>
+  <li><div><h3>The plan</h3><p>How many properties, in what order and how fast. Tested at higher rates and reviewed regularly.</p></div></li>
+  <li><div><h3>The checks</h3><p>Every property must pass our six rules and a building report before we buy.</p></div></li>
  </ol>
- <div class="row"><a class="btn" href="#book">Book an intro chat</a><a href="#tools" style="font-weight:600">Work out how much you need</a></div>
+ <div style="margin-top:24px;padding:20px 24px;border-radius:16px;background:var(--card);border:1px solid var(--line)"><p style="margin:0;font-weight:600">It all starts with a free 30 minute intro chat.</p><div class="row" style="margin-top:10px"><a class="btn" href="#book">Book an intro chat</a><a href="#tools" style="font-weight:600">Work out how much you need</a></div></div>
+</div>
+<figure class="hiwdiag">
+ <svg viewBox="0 0 400 490" role="img" aria-label="How a plan is built: your numbers set your yearly limit, the limit shapes the plan, every property passes the checks, and you only buy when it fits. The plan is reviewed regularly.">
+  <defs><marker id="hiwArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9Z" fill="#6A84EE"/></marker></defs>
+  <g font-family="Onest, Arial" text-anchor="middle">
+   <rect x="20" y="16" width="320" height="64" rx="14" fill="#E3E8F7"/>
+   <text x="180" y="44" font-size="16" font-weight="700" fill="#1B1F26">1. Your numbers</text>
+   <text x="180" y="64" font-size="13" fill="#5A6170">Income, savings and debts</text>
+   <path d="M172 88h16l-8 10z" fill="#6A84EE"/>
+   <rect x="45" y="106" width="270" height="64" rx="14" fill="#C9D3F6"/>
+   <text x="180" y="134" font-size="16" font-weight="700" fill="#1B1F26">2. Your yearly limit</text>
+   <text x="180" y="154" font-size="13" fill="#3A4258">What you're happy to pay</text>
+   <path d="M172 178h16l-8 10z" fill="#6A84EE"/>
+   <rect x="70" y="196" width="220" height="64" rx="14" fill="#AAB8F5"/>
+   <text x="180" y="224" font-size="16" font-weight="700" fill="#1B1F26">3. The plan</text>
+   <text x="180" y="244" font-size="13" fill="#1B1F26">How many and in what order</text>
+   <path d="M172 268h16l-8 10z" fill="#2846D8"/>
+   <rect x="95" y="286" width="170" height="64" rx="14" fill="#6A84EE"/>
+   <text x="180" y="314" font-size="16" font-weight="700" fill="#FFFFFF">4. The checks</text>
+   <text x="180" y="334" font-size="13" fill="#FFFFFF">Six rules every time</text>
+   <path d="M172 358h16l-8 10z" fill="#2846D8"/>
+   <path d="M138 448V410L180 376L222 410V448Z" fill="#2846D8"/>
+   <text x="180" y="434" font-size="16" font-weight="700" fill="#FFFFFF">Buy</text>
+   <text x="180" y="474" font-size="13" fill="#5A6170">Only when it fits your plan</text>
+   <path d="M226 428H372V48H346" fill="none" stroke="#6A84EE" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#hiwArr)"/>
+   <text x="388" y="238" font-size="13" font-weight="600" fill="#2846D8" transform="rotate(-90 388 238)">Reviewed regularly</text>
+  </g>
+ </svg>
+ <figcaption>Each step narrows the choice. You only buy when everything above it says yes.</figcaption>
+</figure>
+</div>
 </div>
 </section>
 
@@ -915,6 +951,7 @@ nav.menu .btn::after{bottom:4px}
 #howPanel ol li{background:var(--card);border-radius:14px;padding:16px 18px}
 #paperSearch{background-color:light-dark(#FFFFFF,var(--card))!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232846D8' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:16px center;background-size:18px;padding-left:44px;margin-top:8px;border-color:light-dark(#C9D2F0,#2B3350)}
 .rhead label.small{font:600 15px/1.3 var(--body);color:var(--ink)}
+#how-it-works .steps li{background:light-dark(#E3E8F7,#1C2130);border:1px solid light-dark(#D3DAF2,#2B3350)!important;border-radius:16px;padding:22px 24px!important}
 .hiw.hb{position:relative;padding-bottom:20px}
 .hiw .hstreet{position:absolute;left:0;width:100%;height:21.5vw;top:calc(clamp(64px,9vw,128px) + max(81px,min(9.6vw,126px)) - 21.5vw - 192px);z-index:0;pointer-events:none;opacity:.3}
 .hiw.hb .wrap{position:relative;z-index:1}
