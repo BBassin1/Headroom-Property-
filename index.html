@@ -451,8 +451,8 @@ main section.page{display:none}main section.page.on{display:block}
 .prow:hover .t{text-decoration:underline;text-decoration-color:var(--tc);text-decoration-thickness:2px;text-underline-offset:5px}
 .plist.flat{max-width:860px}
 @media(max-width:860px){.pgroup{grid-template-columns:minmax(0,1fr)}.pglabel{position:static}.prow{grid-template-columns:58px minmax(0,1fr)}.prow .pnum{font-size:30px}.prow .cta2{grid-column:2;grid-row:auto;margin-top:8px}}
-#research .how{background:var(--navy);color:#fff;border:0;border-radius:20px;padding:30px 4px;gap:0;margin:8px 0 48px}
-#research .how b{color:#fff}#research .how .small{color:rgba(255,255,255,.74)}#research .how div{border-color:rgba(255,255,255,.16)!important}
+#research .how{background:var(--sky)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:20px;padding:30px 4px;gap:0;margin:8px 0 48px}
+#research .how b{color:var(--ink)!important}#research .how .small{color:var(--slate)!important}#research .how div{border-color:var(--line)!important}
 #research .how div{border-top:0;padding:2px 26px;border-left:1px solid var(--line)}
 #research .how div:first-child{border-left:0}
 @media(max-width:860px){#research .how div:nth-child(3){border-left:0}#research .how div:nth-child(n+3){border-top:1px solid var(--line);margin-top:22px;padding-top:22px}}
@@ -911,6 +911,10 @@ nav.menu .btn::after{bottom:4px}
 .btn.submitpill{padding:0 26px 0 22px;min-height:52px;border:2px solid var(--ochre)!important;border-radius:999px!important;color:var(--ochreText)!important;font-weight:700}
 .btn.submitpill::after{display:none}
 .btn.submitpill:hover{background:light-dark(#DCE3FC,#1E2440)!important}
+#howPanel,#heroBook{background:light-dark(#E3E8F7,#1C2130);border-color:light-dark(#D3DAF2,#2B3350)}
+#howPanel ol li{background:var(--card);border-radius:14px;padding:16px 18px}
+#paperSearch{background-color:light-dark(#FFFFFF,var(--card))!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232846D8' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:16px center;background-size:18px;padding-left:44px;margin-top:8px;border-color:light-dark(#C9D2F0,#2B3350)}
+.rhead label.small{font:600 15px/1.3 var(--body);color:var(--ink)}
 .hiw.hb{position:relative;padding-bottom:20px}
 .hiw .hstreet{position:absolute;left:0;width:100%;height:21.5vw;top:calc(clamp(64px,9vw,128px) + max(81px,min(9.6vw,126px)) - 21.5vw - 192px);z-index:0;pointer-events:none;opacity:.3}
 .hiw.hb .wrap{position:relative;z-index:1}
@@ -985,6 +989,8 @@ function renderLib(){
 }
 $('#paperSearch').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();renderLib()});
 renderLib();
+const HRF='https://docs.google.com/forms/d/e/1FAIpQLScex_djoJ6WBj84_v6Jbrdj7G0CbF-dxhPz-ygw-6Ed_g2Wrg/formResponse';
+function saveContact(o){try{const b=new URLSearchParams({'entry.698042982':o.name||'','entry.624434283':o.email||'','entry.309490660':o.mobile||'','entry.1872170339':o.where||'','entry.180294076':'Yes, '+new Date().toLocaleString('en-AU',{timeZone:'Australia/Melbourne'})});fetch(HRF,{method:'POST',mode:'no-cors',body:b}).catch(()=>{})}catch(e){}}
 function showPaper(n){
  const i=papers.findIndex(x=>x[7]===n),p=papers[i];if(!p)return false;
  const points=p[3]||[],pdf=p[4]||('paper-'+String(n).padStart(2,'0')+'.pdf');
@@ -998,16 +1004,19 @@ function showPaper(n){
  ${(PSRC[p[7]]||[]).length?`<div style="margin-top:28px"><h3 style="margin-bottom:8px">Main sources</h3><ul class="small" style="margin:0;padding-left:18px">${PSRC[p[7]].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="small" style="margin-top:8px">The full paper names the source and date beside every figure. Data as published up to late 2026.</p></div>`:''}
  <div class="panel" style="margin-top:24px"><h3>Get the full paper</h3><p class="small" style="margin:6px 0 0">The full paper has every chart, worked example and source in detail.</p>
  ${pdf?`<div class="row" style="margin-top:14px"><a class="btn" href="${pdf}" target="_blank" rel="noopener" download="Headroom paper ${String(n).padStart(2,'0')} - ${esc(p[0])}.pdf">Download the PDF</a></div>`:''}
- <form class="gate" novalidate><label class="f">Your email<input type="email" autocomplete="email" value="${esc(store.get('hr-email')||'')}"></label><button class="btn gold" type="submit">Email me the PDF</button></form>
- <label class="check" style="margin-top:10px"><input type="checkbox" name="optin">Also send me one research paper a month. Unsubscribe any time.</label><p class="msg" role="status"></p></div>
+ <p class="small" style="margin:22px 0 0">Want to hear when we publish new research? Leave your details and we'll be in touch.</p>
+ <form class="gate" novalidate><label class="f">Name<input name="nm" autocomplete="name"></label><label class="f">Email<input name="em" type="email" autocomplete="email" value="${esc(store.get('hr-email')||'')}"></label><label class="f">Mobile<input name="mo" type="tel" autocomplete="tel"></label>
+ <label class="check" style="flex-basis:100%;margin-top:4px"><input type="checkbox" name="ok">I agree to Headroom Property contacting me by email or phone.</label><button class="btn submitpill" type="submit">Keep me updated</button></form><p class="msg" role="status"></p></div>
  ${['F'].includes(p[1])||/tax/i.test(p[0]+p[2])?'<p class="note">General information only, not tax or credit advice. Speak to your accountant and a licensed mortgage broker.</p>':''}
  <div class="pnav">${prev?`<a href="#paper-${prev[7]}">Previous: ${esc(prev[0])}</a>`:'<span></span>'}${next?`<a href="#paper-${next[7]}" style="text-align:right">Next: ${esc(next[0])}</a>`:''}</div></div>`;
  const dl=$('a[download]',$('#paperBody'));
  if(dl&&window.__dl)dl.addEventListener('click',e=>{e.preventDefault();fetch(dl.getAttribute('href')).then(r=>r.blob()).then(b=>window.__dl.save({filename:dl.getAttribute('download'),data:b})).catch(()=>{})});
  const f=$('.gate',$('#paperBody'));
- f.onsubmit=e=>{e.preventDefault();const v=$('input',f).value.trim(),m=f.parentNode.querySelector('.msg');
-  if(!/^\S+@\S+\.\S+$/.test(v)){m.style.color='var(--red)';m.textContent='Enter a valid email address.';return}
-  store.set('hr-email',v);m.style.color='';m.textContent='Preview only: in the live site the paper is emailed to you. Nothing was sent.'};
+ f.onsubmit=e=>{e.preventDefault();const el=f.elements,nm=el.nm.value.trim(),v=el.em.value.trim(),mo=el.mo.value.trim(),m=f.parentNode.querySelector('.msg'),miss=[];
+  if(!nm)miss.push('your name');if(!/^\S+@\S+\.\S+$/.test(v))miss.push('a valid email');if(mo.replace(/\D/g,'').length<8)miss.push('a valid mobile number');if(!el.ok.checked)miss.push('your consent to be contacted');
+  if(miss.length){m.style.color='var(--red)';m.textContent='Please add '+miss.join(', ')+'.';return}
+  saveContact({name:nm,email:v,mobile:mo,where:'Paper '+String(n).padStart(2,'0')+': '+p[0]});
+  store.set('hr-email',v);f.hidden=true;m.style.color='';m.textContent='Thanks '+nm.split(' ')[0]+', we have your details and will be in touch.'};
  $('#paper').dataset.title=p[0]+' | Headroom Property research';
  addMarks();tightHyphens($('#paperBody'));
  return true;
@@ -1165,7 +1174,7 @@ $('#faqAll').innerHTML=['Working together','Money','Risk','Process'].map((g,i)=>
 $('#bookForm').onsubmit=e=>{e.preventDefault();const f=e.target,miss=[];if(f.website&&f.website.value){return}
  if(!f.slot.value)miss.push('a time for the call');if(!f.name.value.trim())miss.push('your name');if(!/^\S+@\S+\.\S+$/.test(f.email.value.trim()))miss.push('a valid email');if(!f.topic.value.trim())miss.push('what you would like to talk about');if(!f.consent.checked)miss.push('your consent to be contacted');
  if(miss.length){$('#bookErr').textContent='Please add '+miss.join(', ')+'.';$('#bookMsg').textContent='';return}
- $('#bookErr').textContent='';$('#bookMsg').textContent='Preview only: in the live site this confirms '+f.slot.value+' and sends a calendar invite. Nothing was sent.'};
+ $('#bookErr').textContent='';saveContact({name:f.name.value.trim(),email:f.email.value.trim(),mobile:f.mobile.value.trim(),where:'Intro chat request: '+f.slot.value+' | Topic: '+f.topic.value.trim()});$('#bookMsg').textContent='Thanks, your request for '+f.slot.value+' is in. Brandon will call or email you to confirm.'};
 
 
 /* booking times: Melbourne time. Open 2:00 pm to 6:00 pm starts (calls end by 6:30 pm).
@@ -1224,7 +1233,8 @@ $('#bookForm').onsubmit=e=>{e.preventDefault();const f=e.target,miss=[];if(f.web
   if(!f.consent.checked)miss.push('your consent to be contacted');
   const err=document.getElementById('hbErr');if(miss.length){err.textContent='Please add '+miss.join(', ')+'.';return}
   err.textContent='';s2.hidden=true;done.hidden=false;
-  document.getElementById('hbDoneMsg').textContent=`${f.first.value.trim()}, your intro chat request for ${slot} is with Brandon. Preview only: in the live site this sends a calendar invite to ${f.email.value.trim()}. Nothing was sent.`};
+  saveContact({name:f.first.value.trim()+' '+f.last.value.trim(),email:f.email.value.trim(),mobile:f.mobile.value.trim(),where:'Intro chat request: '+slot});
+  document.getElementById('hbDoneMsg').textContent=`${f.first.value.trim()}, your intro chat request for ${slot} is with Brandon. He will call or email you to confirm.`};
 })();
 remember('cf');remember('need');remember('eqc');
 runCF();runNeed();runEq();drawModel();route();
@@ -1377,5 +1387,6 @@ runCF();runNeed();runEq();drawModel();route();
 
 #research .rhead{padding-left:max(5vw,20px);padding-right:max(5vw,20px)}
 </style>
+<style id="no-email-yet">.calc .mailrow,.calc label.check:has(#cfOpt){display:none}</style>
 </body>
 </html>
