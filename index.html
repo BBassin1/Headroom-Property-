@@ -451,6 +451,12 @@ main section.page{display:none}main section.page.on{display:block}
 .prow:hover .t{text-decoration:underline;text-decoration-color:var(--tc);text-decoration-thickness:2px;text-underline-offset:5px}
 .plist.flat{max-width:860px}
 @media(max-width:860px){.pgroup{grid-template-columns:minmax(0,1fr)}.pglabel{position:static}.prow{grid-template-columns:58px minmax(0,1fr)}.prow .pnum{font-size:30px}.prow .cta2{grid-column:2;grid-row:auto;margin-top:8px}}
+#research .how{background:var(--navy);color:#fff;border:0;border-radius:20px;padding:30px 4px;gap:0;margin:8px 0 48px}
+#research .how b{color:#fff}#research .how .small{color:rgba(255,255,255,.74)}#research .how div{border-color:rgba(255,255,255,.16)!important}
+#research .how div{border-top:0;padding:2px 26px;border-left:1px solid var(--line)}
+#research .how div:first-child{border-left:0}
+@media(max-width:860px){#research .how div:nth-child(3){border-left:0}#research .how div:nth-child(n+3){border-top:1px solid var(--line);margin-top:22px;padding-top:22px}}
+@media(max-width:480px){#research .how{padding:22px 0}#research .how div{border-left:0;padding:0 22px}#research .how div+div{border-top:1px solid var(--line);margin-top:18px;padding-top:18px}}
 .search{min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px var(--body);width:100%;max-width:340px}
 </style>
 <div class="wrap pagehead rhead">
@@ -1068,9 +1074,9 @@ function drawModel(){
  <text x="24" y="298" font-size="18" font-weight="700" fill="var(--ink)">2. Your yearly cost stays under your limit</text>
  <text x="24" y="320" font-size="13" fill="var(--slate)">Cost each year after rent, before tax. Rising rent brings it down.</text>
  <line x1="${L}" x2="${W-R}" y1="${cy(100)}" y2="${cy(100)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 5"/>
- <text x="${W-R}" y="${cy(100)-6}" text-anchor="end" font-size="12" fill="var(--ink)">Your cash flow limit: $10k p.a.</text>
- ${[0,25,50,75].map(c=>`<line x1="${L}" x2="${W-R}" y1="${cy(c)}" y2="${cy(c)}" stroke="var(--line)"/><text x="${L-8}" y="${cy(c)+4}" text-anchor="end" font-size="12" fill="var(--slate)">${c?'$'+(c/10)+'k':'$0'}</text>`).join('')}
- <text x="${L-8}" y="${cy(100)+4}" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)">$10k</text>
+ <text x="${W-R}" y="${cy(100)-6}" text-anchor="end" font-size="12" fill="var(--ink)">Your cash flow limit: $25k p.a.</text>
+ ${[0,20,40,60,80].map(c=>`<line x1="${L}" x2="${W-R}" y1="${cy(c)}" y2="${cy(c)}" stroke="var(--line)"/><text x="${L-8}" y="${cy(c)+4}" text-anchor="end" font-size="12" fill="var(--slate)">${c?'$'+(c/4)+'k':'$0'}</text>`).join('')}
+ <text x="${L-8}" y="${cy(100)+4}" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)">$25k</text>
  ${bars}
  <line x1="${L}" x2="${W-R}" y1="${cB}" y2="${cB}" stroke="var(--line)"/>
  ${tk(500)}`;
