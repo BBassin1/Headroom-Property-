@@ -182,7 +182,7 @@ main section.page{display:none}main section.page.on{display:block}
 .cover.alt .pno{color:var(--ochreText)}.cover.alt .tp{color:var(--slate)}
 .mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0}
 @media(max-width:600px){.mini{grid-template-columns:minmax(0,1fr)}}
-.mini div{border-left:3px solid var(--ochre);padding:2px 0 2px 14px}
+.mini div{background:var(--sky);border-radius:12px;padding:16px 18px}
 .mini b{display:block;font:700 30px/1.05 var(--display);letter-spacing:-.02em}
 </style>
 <div class="hero"><div class="wrap">
@@ -994,7 +994,7 @@ function showPaper(n){
  <p class="lede">${esc(p[2])}</p>
  ${points.length?`<div class="panel" style="margin:28px 0 0"><h3 style="margin-bottom:12px">What the paper finds</h3><ul class="list">${points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
  ${p[6]?`<div style="margin-top:28px"><h3 style="margin-bottom:8px">The other side</h3><p>${esc(p[6])}</p></div>`:''}
- ${p[5]?`<div style="margin-top:28px;border-left:3px solid var(--ochre);padding-left:18px"><h3 style="margin-bottom:8px">Our reading</h3><p style="margin:0">${esc(p[5])}</p></div>`:''}
+ ${p[5]?`<div style="margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 24px"><h3 style="margin-bottom:8px">Our reading</h3><p style="margin:0">${esc(p[5])}</p></div>`:''}
  ${(PSRC[p[7]]||[]).length?`<div style="margin-top:28px"><h3 style="margin-bottom:8px">Main sources</h3><ul class="small" style="margin:0;padding-left:18px">${PSRC[p[7]].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="small" style="margin-top:8px">The full paper names the source and date beside every figure. Data as published up to late 2026.</p></div>`:''}
  <div class="panel" style="margin-top:24px"><h3>Get the full paper</h3><p class="small" style="margin:6px 0 0">The full paper has every chart, worked example and source in detail.</p>
  ${pdf?`<div class="row" style="margin-top:14px"><a class="btn" href="${pdf}" target="_blank" rel="noopener" download="Headroom paper ${String(n).padStart(2,'0')} - ${esc(p[0])}.pdf">Download the PDF</a></div>`:''}
@@ -1289,6 +1289,93 @@ runCF();runNeed();runEq();drawModel();route();
 #home > section.band.modelband{background:var(--card);margin:0 var(--bandX)!important;border:1px solid var(--line);border-top:0;
   border-radius:0 0 var(--bandR) var(--bandR);padding:clamp(36px,4.4vw,64px) 0 clamp(40px,5vw,72px)!important}
 
+</style>
+<style id="research-design">
+#research{position:relative;isolation:isolate;container-type:inline-size;
+  --rband:light-dark(#1B1F26,#1A1F30);--rgap:clamp(36px,4.4vw,64px)}
+
+#research .rhead{position:relative;padding:clamp(64px,7.4vw,104px) max(5vw,20px) clamp(36px,4vw,52px);align-items:end}
+#research .rhead::before,#research .how::before{content:"";position:absolute;z-index:-1;
+  left:calc(50% - 50cqw + var(--bandX));right:calc(50% - 50cqw + var(--bandX));background:var(--rband)}
+#research .rhead::before{top:12px;bottom:-60px;border-radius:var(--bandR) var(--bandR) 0 0}
+
+#research .rhead h1{color:#FFFFFF;margin-bottom:20px}
+#research .rhead .lede{color:#C3CDF6;max-width:46ch;margin:0}
+#research .rhead label.small{color:#AAB8F5;font-weight:600;justify-self:end;width:100%;max-width:380px}
+#research .search{display:block;margin-top:10px;max-width:none;background:transparent;color:#FFFFFF;
+  border:1px solid rgba(255,255,255,.28);border-radius:12px;font-weight:400}
+#research .search::placeholder{color:#AAB8F5;opacity:1}
+#research .search:hover{border-color:#6A84EE}
+#research .search:focus{outline:0;border-color:#6A84EE;box-shadow:inset 0 0 0 1px #6A84EE}
+
+#research .how{position:relative;background:transparent;border:1px solid rgba(255,255,255,.16);
+  margin:0 0 calc(var(--rgap) + clamp(40px,5vw,64px));padding:28px 4px}
+#research .how::before{top:-2px;bottom:calc(-1 * var(--rgap) - 1px);border-radius:0 0 var(--bandR) var(--bandR)}
+#research .how b{color:#FFFFFF}
+#research .how .small{color:#C3CDF6}
+#research .how div{border-left-color:rgba(255,255,255,.14)}
+#research .how .small{display:block;line-height:1.55}
+#research .how b{margin-bottom:8px}
+
+#research .filters{margin-bottom:32px}
+
+@media(max-width:860px){
+  #research .rhead{gap:28px}
+  #research .rhead label.small{justify-self:start;max-width:none}
+  #research .how div:nth-child(n+3){border-top-color:rgba(255,255,255,.14)}
+}
+@media(max-width:480px){
+  #research .rhead{padding:52px 32px 28px}
+  #research .how div+div{margin-top:16px!important;padding-top:16px!important}
+  #research .rhead::before{bottom:-40px}
+  #research .how{border:0;padding:0 12px;margin-bottom:calc(var(--rgap) + 36px)}
+  #research .how div{padding:0}
+  #research .how div+div{border-top-color:rgba(255,255,255,.14)}
+}
+#research #shelf{display:flex;flex-direction:column;gap:16px}
+#research .pgroup,
+#research .pgroup:first-child{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:14px 32px 14px 14px;
+  gap:20px 0;
+  grid-template-columns:minmax(0,4fr) minmax(0,8fr);
+}
+#research .pglabel{
+  position:sticky;top:110px;
+  align-self:start;
+  background:var(--sky);
+  border-radius:12px;
+  padding:28px 28px 30px;
+}
+#research .pglabel .street{border-bottom-width:3px}
+#research .pglabel h3{margin:20px 0 8px}
+#research .pglabel p{max-width:26ch}
+#research .plist{padding:10px 0 4px 40px}
+#research .prow{position:relative;padding:18px 16px;margin:0 -16px;border-top-color:transparent}
+#research .prow+.prow::before{content:"";position:absolute;left:16px;right:16px;top:-1px;height:1px;background:var(--line)}
+#research .prow:hover::before,#research .prow:focus-visible::before,#research .prow:hover+.prow::before,#research .prow:focus-visible+.prow::before{display:none}
+
+#research .filters{margin-bottom:24px}
+
+@media(max-width:860px){
+  #research .pglabel{position:static}
+  #research .pgroup,#research .pgroup:first-child{grid-template-columns:minmax(0,1fr);padding:10px 10px 8px;gap:6px}
+  #research .pglabel{padding:20px 20px 22px}
+  #research .pglabel h3{margin:14px 0 6px}
+  #research .plist{padding:0 12px}
+  #research .prow{padding:16px 12px;margin:0 -12px}
+  #research .prow+.prow::before{left:12px;right:12px}
+}
+@media(max-width:480px){
+  #research #shelf{gap:12px}
+  #research .pgroup,#research .pgroup:first-child{padding:8px 8px 6px}
+  #research .pglabel{padding:18px 18px 20px}
+  #research .plist{padding:0 10px}
+}
+
+#research .rhead{padding-left:max(5vw,20px);padding-right:max(5vw,20px)}
 </style>
 </body>
 </html>
