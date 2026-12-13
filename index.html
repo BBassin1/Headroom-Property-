@@ -1051,7 +1051,7 @@ const housesSVG='<svg viewBox="-2 26 74 48" aria-hidden="true"><path d="M0 72V58
 const cover=(p,i)=>`<a class="cover" href="#paper-${p[7]}"><span class="pno">Paper ${String(p[7]).padStart(2,'0')}</span><span class="t">${esc(p[0])}</span><span class="tp">${T[p[1]]}</span>${housesSVG}</a>`;
 $('#homeShelf').innerHTML=[20,17,27].map(i=>`<a class="cover light" href="#paper-${papers[i][7]}"><span class="pno">${T[papers[i][1]]}</span><span class="t">${esc(papers[i][0])}</span><span class="sum">${esc(papers[i][2])}</span></a>`).join('');
 let topic='All',q='';
-const TC={H:'#2846D8',G:'#1F8A5B',M:'#0E7C9B',B:'#6B4BD8',C:'#C27A12',F:'#4A5A7A',A:'#B4473C'};
+const TC={H:'light-dark(#2846D8,#8EA2F2)',G:'light-dark(#1A2B85,#C3CDF6)',M:'light-dark(#4A66E4,#6A84EE)',B:'light-dark(#1B1F26,#E2E5EB)',C:'light-dark(#2238B0,#AAB8F5)',F:'light-dark(#33407A,#DCE3FC)',A:'light-dark(#5A6170,#A9AFBA)'};
 const TD={H:'How the method fits together and how each idea was tested.',G:'What drives prices up over time.',M:'Where and when to buy across Australia.',B:'The kind of property that passes our rules.',C:'What it costs to hold and how rent keeps it affordable.',F:'Lending, tax, ownership and the long-term exit.',A:'The property and places we steer clear of and why.'};
 const ORDER=['H','G','M','B','A','C','F'];
 const HSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 24V11L12 2L22 11V24Z"/></svg>';
